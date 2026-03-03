@@ -1,0 +1,108 @@
+<div class="p-6 max-w-4xl mx-auto">
+  <div class="flex justify-between items-center mb-4">
+
+  <h2 class="text-2xl font-bold text-gray-700 mb-4">Inventory</h2>
+
+  <!-- Add Form -->
+  <button (click)="showModal = true"
+        class="bg-blue-600 text-white px-4 py-2 rounded-lg mx-200">
+  + Add Inventory
+</button>
+</div>
+  <!-- Inventory Table -->
+  <div class="overflow-x-auto">
+
+    <table class="min-w-full bg-white shadow-md rounded-lg">
+
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="p-3 text-left">Name</th>
+          <th class="p-3 text-left">Type</th>
+          <th class="p-3 text-left">Quantity</th>
+          <th class="p-3 text-left">Unit</th>
+          <th class="p-3 text-left">Expiry</th>
+          <th class="p-3 text-center">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of inventory$ | async" class="border-b hover:bg-gray-50">
+
+          <td class="p-3">{{item.name}}</td>
+
+          <td class="p-3">
+            <span [ngClass]="{
+              'text-blue-600': item.type === 'tablet',
+              'text-purple-600': item.type === 'needle'
+            }">
+              {{item.type | titlecase}}
+            </span>
+          </td>
+
+          <td class="p-3">{{item.quantity}}</td>
+
+          <td class="p-3">{{item.unit}}</td>
+
+          <td class="p-3">{{item.expiryDate}}</td>
+
+          <td class="p-3 text-center">
+            <button (click)="deleteItem(item.id)"
+                    class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg text-sm">
+              Delete
+            </button>
+          </td>
+
+        </tr>
+      </tbody>
+
+    </table>
+    <!-- Modal -->
+<div *ngIf="showModal"
+     class="fixed inset-0 bg-opacity-50 flex justify-center items-center z-50">
+
+  <div class="bg-white p-6 rounded-lg w-96">
+
+    <h2 class="text-xl font-bold mb-4">Add Inventory</h2>
+
+    <input [(ngModel)]="inventory.name"
+           placeholder="Medicine Name"
+           class="border p-2 w-full mb-2">
+
+    <select [(ngModel)]="inventory.type"
+            class="border p-2 w-full mb-2">
+      <option value="tablet">Tablet</option>
+      <option value="needle">Needle</option>
+    </select>
+
+    <input [(ngModel)]="inventory.quantity"
+           type="number"
+           placeholder="Quantity"
+           class="border p-2 w-full mb-2">
+
+    <input [(ngModel)]="inventory.unit"
+           placeholder="Unit"
+           class="border p-2 w-full mb-2">
+
+    <input [(ngModel)]="inventory.expiryDate"
+           type="date"
+           class="border p-2 w-full mb-2">
+
+    <div class="flex justify-end gap-2">
+
+      <button (click)="addItem(); showModal = false"
+              class="bg-green-600 text-white px-4 py-2 rounded">
+        Add
+      </button>
+
+      <button (click)="showModal = false"
+              class="bg-red-500 text-white px-4 py-2 rounded">
+        Close
+      </button>
+
+    </div>
+
+  </div>
+</div>
+  </div>
+
+</div>

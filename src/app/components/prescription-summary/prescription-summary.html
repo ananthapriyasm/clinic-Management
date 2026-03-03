@@ -1,0 +1,87 @@
+<div class="min-h-screen bg-blue-50 p-10">
+
+  <div class="max-w-5xl mx-auto bg-white shadow-xl rounded-2xl p-6">
+
+    <h2 class="text-2xl font-bold text-center text-blue-600 mb-6">
+      Prescription Summary
+    </h2>
+
+    <div class="overflow-x-auto">
+      <table class="w-full border border-gray-300">
+        <thead class="bg-blue-100 text-blue-700">
+          <tr>
+            <th class="border px-4 py-2">Name</th>
+            <th class="border px-4 py-2">Age</th>
+            <th class="border px-4 py-2">Issue</th>
+            <th class="border px-4 py-2">Tablets</th>
+            <th class="border px-4 py-2">Other Info</th>
+            <th class="border px-4 py-2">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="text-center" *ngFor="let p of prescriptions" (click)="openModal(p)">
+            <td class="border px-4 py-2">
+              {{ p.patientName }}
+            </td>
+            <td class="border px-4 py-2">
+              {{ p.age }}
+            </td>
+            <td class="border px-4 py-2">
+              {{ p.issue }}
+            </td>
+            <td class="border px-4 py-2">
+              {{ p.medicines?.join(', ') }}
+            </td>
+            <td class="border px-4 py-2">
+              {{ p?.notes }}
+            </td>
+           <td class="border px-4 py-2 font-semibold"
+    [ngClass]="{
+      'text-yellow-500': p.status === 'pending',
+      'text-blue-500': p.status === 'sent',
+      'text-purple-500': p.status === 'consulting',
+      'text-orange-500': p.status === 'waiting_medicine',
+      'text-green-500': p.status === 'completed'
+    }">
+
+  {{ p.status | titlecase }}
+
+</td>
+
+
+          </tr>
+        </tbody>
+        <!-- Modal -->
+
+      </table>
+      <div *ngIf="isModalOpen" class="fixed inset-0 bg-opacity-50 flex items-center justify-center">
+
+  <div class="bg-white p-6 rounded w-96">
+
+    <h2 class="text-xl font-bold mb-4">Patient Details</h2>
+
+    <p><strong>Name:</strong> {{ selectedPrescription?.patientName }}</p>
+    <p><strong>Age:</strong> {{ selectedPrescription?.age }}</p>
+    <p><strong>Issue:</strong> {{ selectedPrescription?.issue }}</p>
+    <p><strong>Medicines:</strong> {{ selectedPrescription?.medicines?.join(', ') }}</p>
+    <p><strong>Notes:</strong> {{ selectedPrescription?.notes }}</p>
+    <p><strong>Status:</strong> {{ selectedPrescription?.status }}</p>
+<button class="px-4 py-2 mb-4 bg-green-500 text-white rounded mr-2" (click)="completePatient(selectedPrescription?.patientId)">
+  Complete
+</button>
+    <button 
+      class="mt-4 bg-red-500 text-white px-4 py-2 rounded"
+      (click)="closeModal()">
+      Close
+    </button>
+
+  </div>
+
+</div>
+    </div>
+
+   
+
+  </div>
+
+</div>

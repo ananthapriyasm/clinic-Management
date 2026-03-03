@@ -1,0 +1,18 @@
+<div class="min-h-screen bg-gray-100">
+
+  <!-- Navbar -->
+  <nav class="bg-blue-600 text-white p-4 flex gap-4">
+    <a routerLink="/nurse" class="hover:underline">Nurse Dashboard</a>
+    <a routerLink="/doctor" class="hover:underline">Doctor Dashboard</a>
+        <a routerLink="/summary" class="hover:underline">Summary Dashboard</a>
+        <a routerLink="/inventory" class="hover:underline">Inventory</a>
+                  <a routerLink="/patient" class="hover:underline">Patient Data</a>
+    <a routerLink="/login" class="hover:underline">Login</a>
+  </nav>
+
+  <!-- Page Content -->
+  <div class="p-4">
+    <router-outlet></router-outlet>
+  </div>
+
+</div>

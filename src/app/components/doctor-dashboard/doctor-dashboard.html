@@ -1,0 +1,194 @@
+<div class="p-6">
+<div class =" item-center justify-between">
+    <h2 class=" text-2xl font-bold mb-3">Doctor Dashboard</h2>
+    <table class=" min-w-full border ">
+        <thead  class="bg-gray" >
+            <tr >
+                <th class="border px-3 py-2">Name</th>
+                <th class="border px-3 py-2">Age</th>
+                <th class="border px-3 py-2">reason</th>
+                <th class="border px-3 py-2">Action</th>
+                <th class="border px-3 py-2">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let p of patients$ | async" class="border" (click)="openModel(p)" >
+             <td class="border px-3 py-2">{{p.name}} </td>
+             <td class=" border px-3 py-2">{{p.age}}</td>
+             <td class=" border px-3 py-2">{{p.reason}}</td>
+             <td class="border px-3 py-2">
+<td class="border px-4 py-2 font-semibold"
+    [ngClass]="{
+      'text-yellow-500': p.status === 'pending',
+      'text-blue-500': p.status === 'sent',
+      'text-purple-500': p.status === 'consulting',
+      'text-orange-500': p.status === 'waiting_medicine',
+      'text-green-500': p.status === 'completed'
+    }">
+
+  {{ p.status | titlecase }}
+
+</td>
+
+            
+            </tr>
+        </tbody>
+        
+    </table>
+</div>
+<!-- Modal Backdrop -->
+<div *ngIf="isModalOpen" 
+     class="fixed inset-0  bg-opacity-50 flex justify-center items-center z-50">
+
+  <!-- Modal Card -->
+  <div class="bg-white md-auto w-200 h-150 rounded-2xl shadow-2xl p-6 relative">
+
+    <!-- Close Button -->
+    <button 
+      (click)="closeModel()"
+      class="absolute top-3 right-3 text-gray-400 hover:text-red-500 text-xl">
+      ✕
+    </button>
+
+    <h2 class="text-2xl font-bold mb-4 text-center">Patient Details</h2>
+
+ <div class="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100 py-10 px-4">
+
+  <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
+
+    <!-- ================= PATIENT DETAILS CARD ================= -->
+    <div class="bg-white shadow-2xl rounded-2xl p-6">
+
+      <h2 class="text-2xl font-bold text-blue-600 mb-6 text-center">
+        Patient Details
+      </h2>
+
+      <div class="space-y-4 text-gray-700">
+
+        <div class="flex justify-between border-b pb-2">
+          <span class="font-semibold">Name:</span>
+          <span>{{ selectedPatient?.name }}</span>
+        </div>
+
+        <div class="flex justify-between border-b pb-2">
+          <span class="font-semibold">Age:</span>
+          <span>{{ selectedPatient?.age }}</span>
+        </div>
+
+        <div class="flex justify-between border-b pb-2">
+          <span class="font-semibold">Guardian:</span>
+          <span>{{ selectedPatient?.guardianName }}</span>
+        </div>
+
+        <div class="flex justify-between border-b pb-2">
+          <span class="font-semibold">Address:</span>
+          <span class="text-right max-w-[60%]">
+            {{ selectedPatient?.address }}
+          </span>
+        </div>
+
+        <div class="flex justify-between border-b pb-2">
+          <span class="font-semibold">Reason:</span>
+          <span>{{ selectedPatient?.reason }}</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ================= PRESCRIPTION FORM CARD ================= -->
+    <div class="bg-white shadow-2xl rounded-2xl p-6">
+
+      <h2 class="text-2xl font-bold text-green-600 mb-1 text-center">
+        Add Prescription
+      </h2>
+
+      <form class="space-y-1">
+
+        <!-- Notes -->
+        <div>
+          <label class="block text-gray-600 font-medium mb-1">
+            Prescription Notes
+          </label>
+          <textarea 
+            [(ngModel)]="prescription.notes" 
+            name="notes"
+            rows="1"
+            placeholder="Enter prescription details..."
+            class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-blue-400 focus:outline-none transition"
+            [disabled]="selectedPatient?.status === 'completed'"
+          ></textarea>
+        </div>
+
+        <!-- Medicine Input -->
+        <div>
+          <label class="block text-gray-600 font-medium  mb-1">
+            Medicine Name
+          </label>
+
+          <div class="flex gap-3">
+      <input [(ngModel)]="medicineName"
+       name="medicine"
+       placeholder="Enter medicine name"
+       list="medicineList"
+       class="flex-1 border p-3">
+
+<datalist id="medicineList">
+  <option *ngFor="let item of filteredMedicines"
+          [value]="item.name"></option>
+</datalist>
+            <button 
+              type="button" 
+              (click)="addMedicine()"
+              [disabled]="selectedPatient?.status === 'completed'"
+              class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-xl shadow-md transition"
+            >
+              Add
+            </button>
+          </div>
+        </div>
+
+        <!-- Medicine List -->
+        <div *ngIf="medicineList.length > 0">
+          <p class="text-gray-600 font-medium mb-1">Added Medicines:</p>
+
+          <div class="max-h-43 overflow-y-auto pr-2 space-y-2 border rounded-xl p-3 bg-gray-50">
+            <div 
+              *ngFor="let med of medicineList"
+              class="flex justify-between items-center bg-gray-100 px-2 py-1 rounded-lg"
+            >
+              <span>{{ med }}</span>
+              <button 
+                type="button"
+                (click)="removeMedicine(med)"
+                class="text-red-500 hover:text-red-700 text-sm font-semibold"
+              >
+                Remove
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button 
+          type="submit" (click)="submitPrescription()"
+          [disabled]="selectedPatient?.status === 'completed'"
+          class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 rounded-xl shadow-lg transition duration-300"
+        >
+          Submit Prescription
+        </button>
+
+      </form>
+
+
+
+    </div>
+
+  </div>
+
+    <!-- Action Button -->
+  
+
+  </div>
+</div>
+</div>

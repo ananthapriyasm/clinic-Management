@@ -1,0 +1,115 @@
+<div class="p-6">
+
+  <!-- Header -->
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-2xl font-bold">Nurse Dashboard</h2>
+
+    <button (click)="openModal()"
+      class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+      ➕ Add Patient
+    </button>
+  </div>
+
+  <!-- Patient List -->
+<table class="min-w-full border">
+  <thead class="bg-gray-100">
+    <tr>
+      <th class="border px-3 py-2">Name</th>
+      <th class="border px-3 py-2">Age</th>
+      <th class="border px-3 py-2">Reason</th>
+      <th class="border px-3 py-2">Action</th>
+      <th class="border px-3 py-2">Status</th>
+
+
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let p of patients$ |async" class="border" (click)="editPatient(p)">
+
+      <td class="border px-3 py-2">{{p.name}}</td>
+      <td class="border px-3 py-2">{{p.age}}</td>
+      <td class="border px-3 py-2">{{p.reason}}</td>
+
+      <td class="border px-3 py-2 text-center">
+        <button (click)="editPatient(p)"
+          class="bg-yellow-500 text-white px-3 py-1 rounded">
+          Edit
+        </button>
+
+        <button (click)="deletePatient(p.id); $event.stopPropagation()"
+          class="bg-red-600 text-white px-3 py-1 rounded ml-2">
+          Delete
+        </button>
+
+         <button (click)="sendToDoctor(p.id); $event.stopPropagation()"
+          class="bg-yellow-500 text-white px-3 py-1 rounded ml-2">
+          send
+        </button>
+      </td>
+      
+<td class="border px-4 py-2 font-semibold"
+    [ngClass]="{
+      'text-yellow-500': p.status === 'pending',
+      'text-blue-500': p.status === 'sent',
+      'text-purple-500': p.status === 'consulting',
+      'text-orange-500': p.status === 'waiting_medicine',
+      'text-green-500': p.status === 'completed'
+    }">
+
+  {{ p.status | titlecase }}
+
+</td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+  <!-- Modal -->
+  <div *ngIf="showModal" class="fixed inset-0 bg-opacity-50 flex justify-center items-center">
+
+    <div class="bg-white p-6 rounded-xl w-100">
+      <h3 class="text-xl font-bold mb-3">Add Patient</h3>
+
+      <input [(ngModel)]="patient.name" class="w-full p-2 border rounded mb-2" placeholder="Name">
+      <input [(ngModel)]="patient.age" type="number" class="w-full p-2 border rounded mb-2" placeholder="Age">
+      <input [(ngModel)]="patient.guardianName" class="w-full p-2 border rounded mb-2" placeholder="Guardian Name">
+      <textarea [(ngModel)]="patient.address" class="w-full p-2 border rounded mb-2" placeholder="Address"></textarea>
+      <input [(ngModel)]="patient.reason" class="w-full p-2 border rounded mb-2" placeholder="Reason">
+
+      <div class="flex justify-end gap-2">
+        <button (click)="closeModal()" class="px-3 py-1 bg-gray-400 text-white rounded">Cancel</button>
+        <button (click)="addPatient()" class="px-3 py-1 bg-green-600 text-white rounded">Save</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div *ngIf="showEditModal" class="fixed inset-0 bg-opacity-50 flex justify-center items-center z-50">
+
+  <div class="bg-white p-5 rounded w-[400px]">
+    <h2>Edit Patient</h2>
+
+    <input [(ngModel)]="selectedPatient.name" class="border p-2 w-full mb-2">
+    <input [(ngModel)]="selectedPatient.age" class="border p-2 w-full mb-2">
+    <input [(ngModel)]="selectedPatient.guardianName" class="border p-2 w-full mb-2">
+    <input [(ngModel)]="selectedPatient.address" class="border p-2 w-full mb-2">
+     <input [(ngModel)]="selectedPatient.reason" class="border p-2 w-full mb-2">
+
+
+
+    <button (click)="updatePatient()" class="bg-green-600 text-white px-3 py-1 rounded">
+      Update
+    </button>
+
+    <button (click)="showEditModal=false" class="bg-red-500 text-white px-3 py-1 rounded ml-2">
+      Close
+    </button>
+  </div>
+
+</div>
+
+
+</div>

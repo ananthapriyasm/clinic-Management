@@ -1,0 +1,111 @@
+<div class="min-h-screen bg-gray-100 p-6">
+
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Page Title -->
+    <h2 class="text-3xl font-bold text-gray-800 mb-6">
+      Patient Management
+    </h2>
+
+    <!-- Add Patient Card -->
+    <div class=" flex justify-between items-center bg-white shadow-lg rounded-2xl p-6 mb-8">
+
+      <h3 class="text-xl font-semibold text-blue-600 mb-4">
+        Add New Patient
+      </h3>
+      <button (click)="openModal()"
+              class="mt-4 mb-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl shadow-md transition duration-300">
+        Add Patient
+      </button>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" *ngIf="ShowModal"
+      >
+
+        <input [(ngModel)]="patient.name"
+               placeholder="Patient Name"
+               class="border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-400 outline-none">
+
+        <input [(ngModel)]="patient.age"
+               type="number"
+               placeholder="Age"
+               class="border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-400 outline-none">
+
+        <input [(ngModel)]="patient.guardianName"
+               placeholder="Guardian Name"
+               class="border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-400 outline-none">
+
+        <input [(ngModel)]="patient.address"
+               placeholder="Address"
+               class="border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-400 outline-none">
+
+        <input [(ngModel)]="patient.reason"
+               placeholder="Reason for Visit"
+               class="border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-400 outline-none md:col-span-2">
+
+                <div class="flex justify-end gap-2">
+        <button (click)="closeModal()" class="px-3 py-1 bg-gray-400 text-white rounded">Cancel</button>
+        <button (click)="addPatient()" class="px-3 py-1 bg-green-600 text-white rounded">Save</button>
+      </div>
+
+      </div>
+
+
+
+    </div>
+
+    <!-- Patient List Card -->
+    <div class="bg-white shadow-lg rounded-2xl p-6">
+
+      <h3 class="text-xl font-semibold text-green-600 mb-4">
+        Patient List
+      </h3>
+
+      <div class="overflow-x-auto">
+
+        <table class="min-w-full text-sm text-left">
+
+          <thead class="bg-gray-100 text-gray-600 uppercase text-xs">
+            <tr>
+              <th class="px-6 py-3">Name</th>
+              <th class="px-6 py-3">Age</th>
+              <th class="px-6 py-3">Reason</th>
+              <th class="px-6 py-3 text-center">Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let p of patients$ | async"
+                class="border-b hover:bg-gray-50 transition">
+
+              <td class="px-6 py-4 font-medium text-gray-800">
+                {{p.name}}
+              </td>
+
+              <td class="px-6 py-4">
+                {{p.age}}
+              </td>
+
+              <td class="px-6 py-4">
+                {{p.reason}}
+              </td>
+
+              <td class="px-6 py-4 text-center">
+                <button (click)="deletePatient(p.id)"
+                        class="bg-red-500 hover:bg-red-600 text-white px-4 py-1 rounded-lg text-sm transition">
+                  Delete
+                </button>
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
